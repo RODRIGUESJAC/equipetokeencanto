@@ -1,0 +1,418 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS E RESETS
+   ========================================================================== */
+@import url('https://googleapis.com');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: #fff8fb;
+    color: #303030;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ==========================================================================
+   NAVBAR (HEADER PRINCIPAL)
+   ========================================================================== */
+header {
+    width: 100%;
+    height: 78px;
+
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /* Mantida a sua cor rosa-clara, mas adaptada para o efeito glassmorphism */
+    background: rgba(243, 145, 209, 0.28); 
+
+    /* O SEGREDO DO DESFOQUE (Efeito Vidro Fosco) */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /* Suporte para Safari */
+
+    box-shadow: 0 3px 15px rgba(80, 30, 30, 0.08);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 100;
+}
+
+
+/* LOGO CONTAINER */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+/* FOTO DO LOGO REDONDA */
+.logo-foto {
+    width: 65px;          /* Tamanho da logo (pode aumentar para 55px se achar pequena) */
+    height: 65px;         /* Mantém igual à largura para não deformar o círculo */
+    object-fit: cover;    /* Centraliza e corta a imagem sem distorcer */
+    border-radius: 50%;   /* Deixa 100% redonda */
+    border: 2px solid #d675d1; /* Bordinha elegante com a cor da sua marca */
+    box-shadow: 0 2px 8px rgba(184, 93, 135, 0.2); /* Sombra sutil para dar destaque */
+}
+
+
+/* MENU */
+
+.menu {
+    display: flex;
+    align-items: center;
+
+    gap: 35px;
+
+    list-style: none;
+}
+
+.menu a {
+    position: relative;
+
+    text-decoration: none;
+
+    color: #303030;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #303030;
+}
+
+.menu a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2.5px;
+
+    background: #D3AF37;
+
+    transition: 0.3s;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+
+/* BOTÃO */
+
+.botao {
+    padding: 12px 23px;
+
+    border-radius: 30px;
+
+    background: #d675d1;
+
+    color: #fafafa;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background: #c66cc2;
+    transform: translateY(-2px);
+}
+
+
+/* BOTÃO HAMBÚRGUER (só aparece no celular) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    color: #7a3131;
+    cursor: pointer;
+}
+
+
+/* =========================
+   SEÇÃO SOBRE
+========================= */
+.sobre {
+    min-height: calc(100vh - 78px);
+    padding: 60px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(238, 190, 214, 0.4), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(214, 177, 207, 0.3), transparent 40%),
+        #fff8fb;
+}
+
+/* VÍDEO (EM RETRATO 9:16) */
+.sobre-foto {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sobre-foto video {
+    display: block;
+    width: 320px;
+    max-width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    background: #000;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(65, 26, 48, 0.15);
+}
+
+/* TEXTO */
+.sobre-texto {
+    flex: 1;
+    max-width: 560px;
+}
+
+.sobre-texto h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    color: #D3AF37;
+    margin-bottom: 24px;
+}
+
+.sobre-texto p {
+    color: #684e4b;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.sobre-texto p strong {
+    color: #351d2d;
+}
+
+/* CARDS DE DIFERENCIAIS */
+.diferenciais {
+    display: flex;
+    gap: 13px;
+    margin-top: 15px;
+}
+
+.diferenciais .card {
+    flex: 10px;
+    padding: 30px 10px;
+    background: #e891f347;;
+    border: 0px solid #fffdfe;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 12px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.diferenciais .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px #b85d871f;
+}
+
+.diferenciais .card span {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 1px;
+}
+
+.diferenciais .card strong {
+    font-size: 15px;
+    color: #4a293d;
+    line-height: 1.2;
+}
+
+/* ==========================================================================
+   DESIGN SYSTEM: LILÁS, ROSA CLARO E DOURADO
+   ========================================================================== */
+:root {
+    --lilas-principal: #D3AF37;
+    --lilas-suave: #f5f3ff;
+    --rosa-claro: #f8f8f8;
+    --rosa-hover: #c19cb7;
+    --dourado: #d9af06;
+    --dourado-brilho: #f59e0b;
+
+    --fundo-geral: #fafafa;
+    --card-fundo: #ffffff;
+    --texto-escuro: #1f2937;
+    --texto-mutado: #4b5563;
+    --bordas: #f3e8ff;
+    --shadow: 0 10px 30px -10px rgba(109, 40, 217, 0.08);
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+
+  .site-footer {
+    background-color: rgba(243, 145, 209, 0.28); 
+    border-top: 1px solid var(--bordas);
+    padding: 25px 0;
+    text-align: center;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 90%;
+    display: flex; /* Corrigido de 'center' para 'flex' */
+    justify-content: center; /* Centraliza o conjunto no meio do footer */
+    align-items: center; /* Alinha verticalmente o texto e o ícone */
+    flex-wrap: wrap;
+    gap: 15px; /* Espaçamento ideal entre o texto e o ícone */
+}
+
+.footer-container p {
+    font-size: 0.9rem;
+    color: var(--texto-mutado);
+    margin: 0; /* Remove margens padrões que desalinhavam o texto */
+}
+
+.footer-social {
+    display: flex;
+    align-items: center;
+}
+
+.footer-social a {
+    color: var(--lilas-principal);
+    font-size: 1.4rem;
+    transition: color 0.2s;
+    display: inline-flex; /* Garante que o link preserve a altura do ícone */
+}
+
+.footer-social a:hover {
+    color: var(--dourado);
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+@media (max-width: 100px) {
+    header {
+        padding: 0 5%;
+    }
+
+    .sobre {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px 10% 10px;
+        gap: 40px;
+    }
+
+    .sobre-texto {
+        max-width: 620px;
+    }
+
+    .diferenciais {
+        flex-wrap: wrap;
+    }
+
+    .diferenciais .card {
+        min-width: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+
+    header {
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .botao {
+        padding: 10px 17px;
+        font-size: 12px;
+    }
+
+    /* menu vira uma lista que abre ao clicar no hambúrguer */
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        background: #fdfffe;
+        box-shadow: 0 8px 15px rgba(80, 30, 30, 0.08);
+    }
+
+    .menu.aberto {
+        display: flex;
+    }
+
+    .menu li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .menu a {
+        display: block;
+        padding: 16px 0;
+        border-top: 1px solid #f3dbe8;
+    }
+
+    .menu a::after {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .botao {
+        display: none;
+    }
+
+    .sobre-foto video {
+        width: 260px;
+    }
+
+    .diferenciais {
+        flex-direction: column;
+    }
+}

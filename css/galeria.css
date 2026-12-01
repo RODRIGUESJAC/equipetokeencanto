@@ -1,0 +1,413 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS E RESETS
+   ========================================================================== */
+@import url('https://googleapis.com');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: #303030;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(238, 190, 214, 0.4), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(214, 177, 207, 0.3), transparent 40%),
+        #fff8fb;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ==========================================================================
+   NAVBAR (HEADER PRINCIPAL)
+   ========================================================================== */
+header {
+    width: 100%;
+    height: 78px;
+
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /* Mantida a sua cor rosa-clara, mas adaptada para o efeito glassmorphism */
+    background: rgba(243, 145, 209, 0.28); 
+
+    /* O SEGREDO DO DESFOQUE (Efeito Vidro Fosco) */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /* Suporte para Safari */
+
+    box-shadow: 0 3px 15px rgba(80, 30, 30, 0.08);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 100;
+}
+
+
+/* LOGO CONTAINER */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+/* FOTO DO LOGO REDONDA */
+.logo-foto {
+    width: 65px;          /* Tamanho da logo (pode aumentar para 55px se achar pequena) */
+    height: 65px;         /* Mantém igual à largura para não deformar o círculo */
+    object-fit: cover;    /* Centraliza e corta a imagem sem distorcer */
+    border-radius: 50%;   /* Deixa 100% redonda */
+    border: 2px solid #d675d1; /* Bordinha elegante com a cor da sua marca */
+    box-shadow: 0 2px 8px rgba(184, 93, 135, 0.2); /* Sombra sutil para dar destaque */
+}
+
+
+/* MENU */
+
+.menu {
+    display: flex;
+    align-items: center;
+
+    gap: 35px;
+
+    list-style: none;
+}
+
+.menu a {
+    position: relative;
+
+    text-decoration: none;
+
+    color: #303030;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #303030;
+}
+
+.menu a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2.5px;
+
+    background: #D3AF37;
+
+    transition: 0.3s;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+
+/* BOTÃO */
+
+.botao {
+    padding: 12px 23px;
+
+    border-radius: 30px;
+
+    background: #d675d1;
+
+    color: #fafafa;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background: #c66cc2;
+    transform: translateY(-2px);
+}
+
+.hero {
+    min-height: 100vh;
+
+    padding: 120px 8% 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 80px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(238, 190, 214, 0.55),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(214, 177, 207, 0.40),
+            transparent 30%
+        ),
+
+        #fff8fb;
+}
+/* ==========================================================================
+   SEÇÃO CABEÇALHO (TÍTULO)
+   ========================================================================== */
+.cabecalho {
+    text-align: center;
+    /* Adicionado margin-top de 78px (a altura exata da sua navbar) para desencostar do topo */
+    margin: 78px auto 0; 
+    padding: 60px 20px 40px;
+    max-width: 800px;
+}
+
+.cabecalho h1 {
+    font-family: Georgia, serif;
+    font-size: clamp (32px, 4vw, 48px);
+    line-height: 1.2;
+    color: #303030;
+    margin-bottom: 20px;
+}
+
+/* Cria a animação de crescimento */
+@keyframes expandirLinha {
+    from {
+        width: 0; /* Começa invisível/zerada */
+    }
+    to {
+        width: 100px; /* Termina com o tamanho total de 100px */
+    }
+}
+
+.cabecalho h1::after {
+    content: '';
+    display: block;
+    height: 2px;
+    background-color: #D3AF37;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    
+    /* Aplica a animação: dura 1 segundo, começa suave e termina suave */
+    animation: expandirLinha 0.55s ease-out forwards;
+}
+
+
+.cabecalho p {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #777777;
+    font-size: 16px;
+}
+
+/* ==========================================================================
+   GRID DA GALERIA DE CARDS
+   ========================================================================== */
+.galeria-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 0 8% 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* =========================
+   LASH CARDS (SÓ IMAGEM)
+========================= */
+
+.lash-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(80, 30, 30, 0.04);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.lash-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(122, 49, 93, 0.12);
+}
+
+/* CONTAINER DA IMAGEM (Ocupa a maior parte do card) */
+
+.card-imagem {
+    position: relative;
+    height: 320px; /* Aumentado para valorizar mais a foto do procedimento */
+    background: #eee0e7; 
+    overflow: hidden;
+}
+
+.card-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+/* Efeito de zoom na foto ao passar o mouse no card */
+.lash-card:hover .card-imagem img {
+    transform: scale(1.06);
+}
+
+/* TAG DO CARD (Clássico, Premium, etc.) */
+
+.card-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.92);
+    color: #D3AF37;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(80, 30, 30, 0.08);
+}
+
+.card-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    
+    /* Ajustado: Agora inicia com 88% de brilho e apenas 10% de perda de cor (mais claro) */
+    filter: brightness(0.88) grayscale(0.1); 
+    
+    transition: transform 0.5s ease, filter 0.5s ease; 
+}
+
+/* Efeito ao passar o mouse no card */
+.lash-card:hover .card-imagem img {
+    transform: scale(1.06);
+    
+    /* Retorna a foto para a nitidez e cores originais */
+    filter: brightness(1) grayscale(0); 
+}
+
+/* ==========================================================================
+   DESIGN SYSTEM: LILÁS, ROSA CLARO E DOURADO
+   ========================================================================== */
+:root {
+    --lilas-principal: #D3AF37;
+    --lilas-suave: #f5f3ff;
+    --rosa-claro: #f8f8f8;
+    --rosa-hover: #c19cb7;
+    --dourado: #d9af06;
+    --dourado-brilho: #f59e0b;
+
+    --fundo-geral: #fafafa;
+    --card-fundo: #ffffff;
+    --texto-escuro: #1f2937;
+    --texto-mutado: #4b5563;
+    --bordas: #f3e8ff;
+    --shadow: 0 10px 30px -10px rgba(109, 40, 217, 0.08);
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+ .site-footer {
+    background-color: rgba(243, 145, 209, 0.28); 
+    border-top: 1px solid var(--bordas);
+    padding: 25px 0;
+    text-align: center;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 90%;
+    display: flex; /* Corrigido de 'center' para 'flex' */
+    justify-content: center; /* Centraliza o conjunto no meio do footer */
+    align-items: center; /* Alinha verticalmente o texto e o ícone */
+    flex-wrap: wrap;
+    gap: 15px; /* Espaçamento ideal entre o texto e o ícone */
+}
+
+.footer-container p {
+    font-size: 0.9rem;
+    color: var(--texto-mutado);
+    margin: 0; /* Remove margens padrões que desalinhavam o texto */
+}
+
+.footer-social {
+    display: flex;
+    align-items: center;
+}
+
+.footer-social a {
+    color: var(--lilas-principal);
+    font-size: 1.4rem;
+    transition: color 0.2s;
+    display: inline-flex; /* Garante que o link preserve a altura do ícone */
+}
+
+.footer-social a:hover {
+    color: var(--dourado);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .navbar-principal {
+        padding: 20px 5%;
+    }
+    .galeria-container {
+        padding: 0 5% 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-principal {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .cabecalho h1 {
+        font-size: 28px;
+    }
+}
+

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pri Cílios | Sobre Nós</title>
+
+    <!-- Ícones -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/sobre.css">
+     <link rel="icon" href="img/logo pri cilios.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/ajustes.css">
+    <link rel="stylesheet" href="css/cabecalho.css">
+    <script src="js.script/cabecalho.js" defer></script>
+</head>
+<body>
+
+    <!-- NAVBAR (IGUAL AO INDEX.HTML) -->
+    <header class="cabecalho-site">
+        <a class="marca-site" href="index.html">
+            <img src="img/logo pri cilios.png" alt="Pri Cílios – Início" width="54" height="54">
+        </a>
+
+        <nav class="navegacao-site" id="navegacao-site" aria-label="Menu principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sobre.html" aria-current="page">Sobre</a></li>
+                <li><a href="servicos.html">Serviços</a></li>
+                <li><a href="galeria.html">Galeria</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+
+        <div class="acoes-cabecalho">
+            <a class="icone-instagram" href="https://www.instagram.com/priciliosestetica/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Pri Cílios">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a class="icone-whatsapp" href="https://api.whatsapp.com/send/?phone=5511917143464" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Pri Cílios">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            </a>
+            <button class="alternar-menu" type="button" aria-label="Abrir menu" aria-controls="navegacao-site" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+        
+        <section class="sobre" id="sobre">
+
+            <!-- VÍDEO (RETRATO) -->
+            <div class="sobre-foto">
+                  <!-- Adicionados os atributos 'autoplay' e 'muted' -->
+            <video controls playsinline autoplay muted loop preload="metadata" aria-label="Conheça o Studio Pri Cílios">
+                <source src="video/Localizacao.mp4" type="video/mp4">
+                Seu navegador não suporta a tag de vídeo.
+            </video>
+           
+            </div>
+
+            <!-- TEXTO -->
+            <div class="sobre-texto">
+                <h2>Sobre </h2>
+
+                <p>
+                    <strong>Prazer, sou Priscila.</strong> Minha jornada no mundo da beleza começou em um momento de superação: durante a pandemia, levando cuidado e bem-estar diretamente ao domicílio das minhas clientes.
+                </p>
+
+                <p>
+                    Hoje, após 6 anos aperfeiçoando meu trabalho, transformei essa paixão em um espaço próprio e exclusivo. No Studio Pri Cílios, você não é apenas mais um atendimento na agenda. Ofereço um momento único de cuidado em um ambiente exclusivo, acolhedor e biosseguro, onde cada detalhe foi pensado para o seu relaxamento e bem-estar.
+                </p>
+
+                <!-- DIFERENCIAIS -->
+                <div class="diferenciais">
+                    <div class="card">
+                        <span>✦</span>
+                        <strong>Espaço Totalmente Climatizado.</strong>
+                    </div>
+                    <div class="card">
+                        <span>✦</span>
+                        <strong>100% Personalizado.</strong>
+                    </div>
+                    <div class="card">
+                        <span>✦</span>
+                        <strong>Otimização de Tempo e Rapidez.</strong>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="site-footer"><div class="footer-compact"><p>&copy; 2026 <strong>Pri Cílios</strong>. Todos os direitos reservados.</p><a class="footer-instagram" href="https://www.instagram.com/priciliosestetica/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Pri Cílios"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></footer>
+
+  
+
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js">
+</script>
+
+<script>
+  new window.VLibras.Widget(
+    'https://vlibras.gov.br/app',
+    'https://vlibras.gov.br/config/default_logo.json',
+    'random',
+    'R'
+  );
+</script>
+
+
+
+<button type="button" class="contrast-toggle" aria-pressed="false" title="Ativar ou desativar alto contraste"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span>Alto contraste</span></button>
+<script src="js.script/contraste.js"></script>
+</body>
+</html>

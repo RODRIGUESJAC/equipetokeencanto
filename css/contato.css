@@ -1,0 +1,635 @@
+/* ==========================================================================
+   DESIGN SYSTEM: LILÁS, ROSA CLARO E DOURADO
+   ========================================================================== */
+:root {
+    --lilas-principal: #D3AF37;
+    --lilas-suave: #f5f3ff;
+    --rosa-claro: #f8f8f8;
+    --rosa-hover: #c19cb7;
+    --dourado: #d9af06;
+    --dourado-brilho: #f59e0b;
+
+    --fundo-geral: #fafafa;
+    --card-fundo: #ffffff;
+    --texto-escuro: #1f2937;
+    --texto-mutado: #4b5563;
+    --bordas: #f3e8ff;
+    --shadow: 0 10px 30px -10px rgba(109, 40, 217, 0.08);
+}
+
+
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS E RESETS
+   ========================================================================== */
+@import url('https://googleapis.com');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: #fff8fb;
+    color: #303030;
+}
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ==========================================================================
+   NAVBAR (HEADER PRINCIPAL)
+   ========================================================================== */
+header {
+    width: 100%;
+    height: 78px;
+
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /* Mantida a sua cor rosa-clara, mas adaptada para o efeito glassmorphism */
+    background: rgba(243, 145, 209, 0.28); 
+
+    /* O SEGREDO DO DESFOQUE (Efeito Vidro Fosco) */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /* Suporte para Safari */
+
+    box-shadow: 0 3px 15px rgba(80, 30, 30, 0.08);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 100;
+}
+
+
+/* LOGO CONTAINER */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+/* FOTO DO LOGO REDONDA */
+.logo-foto {
+    width: 65px;          /* Tamanho da logo (pode aumentar para 55px se achar pequena) */
+    height: 65px;         /* Mantém igual à largura para não deformar o círculo */
+    object-fit: cover;    /* Centraliza e corta a imagem sem distorcer */
+    border-radius: 50%;   /* Deixa 100% redonda */
+    border: 2px solid #d675d1; /* Bordinha elegante com a cor da sua marca */
+    box-shadow: 0 2px 8px rgba(184, 93, 135, 0.2); /* Sombra sutil para dar destaque */
+}
+
+
+/* MENU */
+
+.menu {
+    display: flex;
+    align-items: center;
+
+    gap: 35px;
+
+    list-style: none;
+}
+
+.menu a {
+    position: relative;
+
+    text-decoration: none;
+
+    color: #303030;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #303030;
+}
+
+.menu a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2.5px;
+
+    background: #D3AF37;
+
+    transition: 0.3s;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+
+/* BOTÃO FALE COMIGO */
+.botao {
+    flex-shrink: 0;
+
+    padding: 12px 23px;
+    border-radius: 30px;
+
+    background: #d675d1;
+    color: #fafafa;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background: #c66cc2;
+    transform: translateY(-2px);
+}
+
+/* HAMBÚRGUER */
+.menu-toggle {
+    display: none;
+
+    background: none;
+    border: none;
+
+    font-size: 28px;
+    line-height: 1;
+
+    color: #7a3131;
+    cursor: pointer;
+}
+/* ==========================================================================
+   BANNER PRINCIPAL (HERO) - CENTRALIZADO
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    height: 65vh;
+    background-color: #b9960e; /* cor de fallback caso a imagem não carregue */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centraliza horizontalmente o conteúdo do banner */
+    text-align: center; /* Garante que os textos fiquem centralizados */
+    padding: 0 5%;
+    margin-top: 78px; /* mesma altura da navbar das outras páginas */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+      /* 1. Efeito de desfoque suave em toda a imagem */
+    backdrop-filter: blur(0.65px); 
+    -webkit-backdrop-filter: blur(1px); /* Suporte para navegadores Safari */
+    
+    /* 2. Gradiente: começa transparente no topo e fica escuro embaixo */
+    background: linear-gradient(
+        to bottom, 
+        rgba(230, 125, 224, 0.2) 0%,    /* Cor do estúdio suave no topo */
+        rgba(0, 0, 0, 0.405) 100%         /* Preto com 70% de opacidade na base */
+    );
+    
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza a badge e os botões internamente */
+}
+
+.badge {
+    background-color: rgba(255, 76, 222, 0.2);
+    border: 2px solid #f49eff;
+    color: #f49eff;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px; /* Adicionado um respiro sob a badge */
+}
+
+.hero-content h1 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    color: #fcfcfc;
+    /* No celular encolhe até 2.0rem, no PC cresce até 4.0rem proporcionalmente */
+    font-size: clamp(2.0rem, 5.5vw, 4.0rem); 
+    font-weight: 550;
+    line-height: 1.2;
+    margin: 15px 0;
+    letter-spacing: -0.5px;
+    white-space: nowrap; /* Força todo o texto a ficar em uma única linha */
+    text-align: center;
+}
+
+
+.hero-content p {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    line-height: 1.3;
+    font-size: 1.1rem;
+    color: #e7e7e7;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.hero-actions {
+    display: inline;
+    justify-content: center; /* Centraliza os botões lado a lado */
+    gap: 15px;
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: #d675d1;
+    color: var(--lilas-principal);
+    padding: 12px 28px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #d675d1;
+    color: white;
+}
+
+.btn-secondary {
+    border: 2px solid white;
+    color: white;
+    padding: 11px 28px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+    color: var(--lilas-principal);
+}
+
+/* Impede que as palavras dentro desta classe quebrem de linha */
+.sem-quebra {
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   MALHA E GRIDS DO CONTEÚDO
+   ========================================================================== */
+.main-content {
+    padding: 80px 0;
+}
+
+.site-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 90%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 40px;
+}
+
+.site-card {
+    background-color: var(--card-fundo);
+    padding: 45px;
+    border-radius: 20px;
+    border: 1px solid var(--bordas);
+    box-shadow: var(--shadow);
+    text-align: left; /* ADICIONADO: Garante que todo o conteúdo interno do card alinhe à esquerda */
+}
+
+.card-header h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #d675d1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* MODIFICADO: Alinha os elementos do título (ícone + texto) à esquerda */
+    gap: 12px;
+    text-align: left;            /* MODIFICADO: Força o texto do título para a esquerda */
+}
+
+.card-header p {
+    color: var(--texto-mutado);
+    font-size: 0.95rem;
+    margin-top: 6px;
+    margin-bottom: 35px;
+    text-align: left;            /* Mantido à esquerda */
+}
+
+/* ==========================================================================
+   LISTA DE ELEMENTOS DE LOCALIZAÇÃO
+   ========================================================================== */
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.info-row {
+    display: flex;
+    gap: 20px;
+    align-items: left;
+}
+
+.icon-box {
+    font-size: 1.2rem;
+    color: #d675d1;
+    background-color: var(--lilas-suave);
+    border: 1px solid #ddd6fe;
+    padding: 12px;
+    border-radius: 50%;
+    height: 48px;
+    width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-row h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #d675d1;
+}
+
+.info-row p {
+    color: var(--texto-escuro);
+    font-size: 0.95rem;
+}
+
+.warning-row {
+    background-color: #feebff;
+    border: 1px solid #fd8af5;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.alert-icon {
+    color:#de69d9;
+    background-color: #fec7f8;
+    border-color: #fd8af5;
+}
+
+/* MAPA (Google Maps embutido) */
+.mapa-container {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--bordas);
+    box-shadow: 0 4px 12px rgba(109, 40, 217, 0.03);
+}
+
+.mapa-container iframe {
+    display: block;
+    width: 100%;
+    height: 280px;
+    border: 0;
+}
+
+/* ==========================================================================
+   INTERFACE DO FORMULÁRIO DE RESERVA
+   ========================================================================== */
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #d675d1;
+}
+
+.booking-form input,
+.booking-form select {
+    padding: 12px 14px;
+    border: 1px solid var(--bordas);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background-color: #faf8ff;
+    outline: none;
+    color: var(--texto-escuro);
+    transition: all 0.2s ease;
+}
+
+.booking-form input:focus,
+.booking-form select:focus {
+    border-color: #d675d1;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+}
+
+.input-row {
+    display: flex;
+    gap: 15px;
+}
+
+.input-row .input-group {
+    flex: 1;
+}
+
+.btn-submit {
+    background: #d675d1;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(109, 40, 217, 0.25);
+    transition: all 0.2s;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(109, 40, 217, 0.35);
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+ .site-footer {
+    background-color: rgba(243, 145, 209, 0.28); 
+    border-top: 1px solid var(--bordas);
+    padding: 25px 0;
+    text-align: center;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 90%;
+    display: flex; /* Corrigido de 'center' para 'flex' */
+    justify-content: center; /* Centraliza o conjunto no meio do footer */
+    align-items: center; /* Alinha verticalmente o texto e o ícone */
+    flex-wrap: wrap;
+    gap: 15px; /* Espaçamento ideal entre o texto e o ícone */
+}
+
+.footer-container p {
+    font-size: 0.9rem;
+    color: var(--texto-mutado);
+    margin: 0; /* Remove margens padrões que desalinhavam o texto */
+}
+
+.footer-social {
+    display: flex;
+    align-items: center;
+}
+
+.footer-social a {
+    color: var(--lilas-principal);
+    font-size: 1.4rem;
+    transition: color 0.2s;
+    display: inline-flex; /* Garante que o link preserve a altura do ícone */
+}
+
+.footer-social a:hover {
+    color: var(--dourado);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 992px) {
+    .site-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    header {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .menu {
+        display: none;
+
+        position: fixed;
+        top: 70px;
+        left: 0;
+
+        width: 100%;
+
+        flex-direction: column;
+        gap: 0;
+
+        background: #ffffff;
+
+        box-shadow: 0 8px 15px rgba(80, 30, 30, 0.08);
+    }
+
+    .menu.aberto {
+        display: flex;
+    }
+
+    .menu li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .menu a {
+        display: block;
+        padding: 16px 0;
+        border-top: 1px solid #f3dbe8;
+    }
+
+    .menu a::after {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .botao {
+        padding: 10px 17px;
+        font-size: 12px;
+    }
+
+    .hero-section {
+        margin-top: 70px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.1rem;
+    }
+
+    .site-card {
+        padding: 25px;
+    }
+
+    .input-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .botao {
+        display: none;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .site-card {
+        padding: 20px;
+    }
+}

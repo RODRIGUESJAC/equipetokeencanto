@@ -1,0 +1,135 @@
+/* Cabeçalho compartilhado */
+body > .cabecalho-site,
+body.pagina-servicos > .cabecalho-site {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    width: 100%;
+    height: 64px;
+    min-height: 64px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(243, 145, 209, 0.28);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 3px 15px rgba(80, 30, 30, 0.08);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.marca-site img {
+    display: block;
+    width: 54px;
+    height: 54px;
+    border: 2px solid #d675d1;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.navegacao-site ul,
+.acoes-cabecalho {
+    display: flex;
+    align-items: center;
+}
+
+.navegacao-site ul {
+    gap: clamp(12px, 2vw, 25px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navegacao-site a {
+    display: block;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    color: #303030;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.navegacao-site a:hover,
+.navegacao-site a[aria-current="page"] {
+    border-bottom-color: #D3AF37;
+}
+
+.acoes-cabecalho {
+    gap: 6px;
+}
+
+.acoes-cabecalho a,
+.alternar-menu {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff8fb;
+    font-size: 26px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.acoes-cabecalho a:hover,
+.alternar-menu:hover {
+    background: #f6e4ef;
+}
+
+.icone-instagram {
+    color: #c13584;
+}
+
+.icone-whatsapp {
+    color: #128c7e;
+}
+
+.alternar-menu {
+    display: none;
+    border: 0;
+    color: #492d40;
+    cursor: pointer;
+}
+
+.cabecalho-site :focus-visible {
+    outline: 3px solid #852c6e;
+    outline-offset: 3px;
+}
+
+body > .home {
+    padding-top: 64px;
+}
+
+@media (max-width: 760px) {
+    body > .cabecalho-site,
+    body.pagina-servicos > .cabecalho-site {
+        padding: 0 5%;
+    }
+
+    .alternar-menu {
+        display: grid;
+        font-size: 22px;
+    }
+
+    .navegacao-site {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #f6e4ef;
+        border-bottom: 1px solid #ddbed0;
+    }
+
+    .navegacao-site.aberta {
+        display: block;
+    }
+
+    .navegacao-site ul {
+        padding: 12px 5%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 16px;
+    }
+}
